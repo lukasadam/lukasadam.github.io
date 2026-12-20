@@ -1,76 +1,41 @@
 ---
-page-layout: full
 title: "Lukas Adam"
-listing:
-  id: sample-listings
-  contents: posts
-  type: grid
-  sort: "date desc"
-  sort-ui: false
-  filter-ui: false
-  grid-columns: 3
+format:
+  html:
+    template: homepage.html
+    theme: none
+    email-obfuscation: none
+navbar: false
+page-footer: false
+page-navigation: false
 ---
 
 ```{=html}
-<section class="home-hero">
-  <div class="home-hero__content">
-    <p class="eyebrow">Genomics data science • bioinformatics • machine learning</p>
-    <h1>Lukas Adam</h1>
-    <p class="lede">
-      I am a genomics data scientist at the Roche Institute of Human Biology,
-      working with bulk, single-cell, epigenetic, and spatial data.
-    </p>
-    <div class="home-actions" aria-label="Profile links">
-      <a class="button button-primary" href="https://lukasadam.github.io/online-cv/">View CV</a>
-      <a class="button button-secondary" href="mailto:gm.lukas.adam@gmail.com">Email</a>
-      <a class="icon-link" href="https://github.com/lukasadam" aria-label="GitHub">
-        <i class="bi bi-github" aria-hidden="true"></i>
-      </a>
-      <a class="icon-link" href="https://linkedin.com/in/lukas-adam" aria-label="LinkedIn">
-        <i class="bi bi-linkedin" aria-hidden="true"></i>
-      </a>
-      <a class="icon-link" href="https://scholar.google.com/citations?user=jvEL1T4AAAAJ&hl=en&oi=ao" aria-label="Google Scholar">
-        <i class="bi bi-mortarboard-fill" aria-hidden="true"></i>
-      </a>
-    </div>
-  </div>
-  <figure class="home-portrait">
-    <img src="assets/profile.png" alt="Portrait of Lukas Adam">
-  </figure>
-</section>
-
-<section class="intro-grid" aria-label="About Lukas Adam">
-  <div>
-    <p>
-      My work sits mostly in genomics: bulk and single-cell sequencing,
-      epigenetic profiling, spatial data, and the computational methods that make
-      those datasets interpretable. I bring a background in bioinformatics,
-      machine learning, and statistics, with earlier work spanning
-      structure-based drug discovery and automated 3D imaging.
-    </p>
-    <p>
-      This site is where I collect notes on data analysis, bioinformatics,
-      software, and the occasional lesson learned while exploring the world beyond
-      the lab.
-    </p>
-  </div>
-  <div class="focus-panel">
-    <h2>Current Focus</h2>
-    <ul>
-      <li>Bulk, single-cell, epigenetic, and spatial data</li>
-      <li>Bioinformatics, machine learning, and statistical modeling</li>
-      <li>Reproducible workflows for complex biological data</li>
-    </ul>
-  </div>
-</section>
-
-<section class="posts-section">
-  <div class="section-heading">
-    <p class="eyebrow">Writing</p>
-    <h2>Latest Posts</h2>
-  </div>
-</section>
+<header id="top">
+<a class="logo" href="#top">Lukas Adam</a>
+<nav><a href="#research">Research</a><a href="#about">About</a><a href="https://scholar.google.com/citations?user=jvEL1T4AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar ↗</a><a href="https://lukas-adam.com/online-cv/">CV ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<div class="copy">
+<h1>Decoding cellular<br>decision-making.</h1>
+<p>I'm a data scientist at the Roche Institute of Human Biology. I use multi-omics data, machine learning and statistics to understand how cells acquire their identity and determine their fate.</p>
+<a class="link" href="#research">Explore my work <span>↓</span></a>
+</div>
+<div class="stage"><canvas role="img" aria-label="Illustration cycling through intestine-inspired spatial tissue, branching cell fates with velocity arrows and linked genomic tracks using simulated data"></canvas></div>
+<button id="pause" aria-label="Pause animation">Ⅱ</button>
+</div>
+<section id="research"><h2>Research</h2><div>
+<p>How do neighboring cells in the lining of the intestine and stomach take on different roles? I look at which genes are active, which regions of DNA are accessible and where each cell sits in the tissue.</p>
+<p>I use statistical models and deep learning to compare cells across experiments. I’m also exploring where software agents can help with analysis and how to check their work.</p>
+<article class="paper">
+<small>bioRxiv preprint &nbsp; / &nbsp; November 2026</small>
+<a class="post" href="https://doi.org/10.64898/2026.11.25.769210">A long-lived human gastric tissue model defines regulators of lineage maturation <span aria-hidden="true">↗</span></a>
+<div class="authors">Ninouk Akkerman, Mikhail Nikolaev, Lukas Adam et al.</div>
+</article>
+<a class="link" href="https://scholar.google.com/citations?user=jvEL1T4AAAAJ&amp;hl=en&amp;oi=ao">Publications on Google Scholar ↗</a>
+</div></section>
+<section id="about"><h2>About</h2><div><p>I’m Lukas, a data scientist based in Basel, Switzerland. My background is in molecular biotechnology and bioinformatics. Before focusing on genomics, I worked on structure-based drug discovery and automated 3D imaging.</p><a class="link" href="mailto:gm.lukas.adam@gmail.com">Get in touch ↗</a></div></section>
+</main>
+<footer><a href="https://scholar.google.com/citations?user=jvEL1T4AAAAJ&amp;hl=en&amp;oi=ao">Google Scholar ↗</a><a href="https://linkedin.com/in/lukas-adam">LinkedIn ↗</a><a href="mailto:gm.lukas.adam@gmail.com">Email ↗</a><a href="https://github.com/lukasadam">GitHub ↗</a><a href="https://lukas-adam.com/online-cv/">CV ↗</a><a href="#top">Back to top ↑</a></footer>
 ```
-
-::: {#sample-listings}
-:::

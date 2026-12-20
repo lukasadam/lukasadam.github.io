@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lukas Adam — Genomics Data Scientist</title>
+<meta name="description" content="Lukas Adam, data scientist at the Roche Institute of Human Biology in Basel. Multi-omics, machine learning and statistics.">
+<link rel="canonical" href="https://lukas-adam.com/">
+<meta property="og:title" content="Lukas Adam — Genomics Data Scientist">
+<meta property="og:description" content="Studying cell identity and fate in the intestine and stomach at the Roche Institute of Human Biology.">
+<meta property="og:url" content="https://lukas-adam.com/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--a:#df985e;--p:5vw;scroll-behavior:smooth}
+body{margin:0;background:#100f0e;color:#faf9f7;font:400 clamp(16px,1.42vw,26px)/1.45 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
+a,button{color:inherit;text-decoration:none;transition:color .25s}
+button{border:none;background:none;cursor:pointer;padding:0;font:inherit}
+a:hover,button:hover,em{color:var(--a)}
+:focus-visible{outline:2px solid var(--a);outline-offset:5px}
+header,nav,footer,.post{display:flex;align-items:center;justify-content:space-between}
+header{position:absolute;inset:0 var(--p) auto;z-index:3;height:clamp(78px,11vh,124px)}
+nav,footer{gap:3vw;font-size:.92em}
+.logo{font-size:1.42em;letter-spacing:-.045em;display:flex;align-items:center}
+.hero{isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;min-height:max(670px,100svh);padding:115px var(--p) 125px}
+.copy{width:45vw;z-index:1;pointer-events:none}
+.copy>*{pointer-events:auto}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font-size:clamp(54px,5.48vw,145px);line-height:1.02;letter-spacing:-.062em}
+.copy p{margin:1.6em 0 2em;max-width:23em;color:#d4d1cd;text-wrap:pretty}
+.link{display:inline-flex;gap:.8em;border-bottom:1px solid;padding-bottom:.18em}
+ .stage{width:min(51vw,86svh);position:absolute;left:73%;top:51%;transform:translate(-50%,-50%);aspect-ratio:1}
+canvas{display:block;width:100%;height:100%}
+#pause{position:absolute;right:var(--p);bottom:3vh;width:44px;height:44px;color:#aca497;font:14px Arial}
+#pause:hover{color:var(--a)}
+section,footer{margin:0 var(--p);padding:7vw 0;border-top:1px solid #33312e}
+section{display:grid;grid-template-columns:30% 1fr}
+h2{font-size:1.25em;letter-spacing:-.04em}
+#research p,#about p{max-width:37em;color:#c5c0ba;padding-bottom:1.7em}
+.paper{padding:1.5em 0;margin:0 0 1.5em;border-block:1px solid #33312e}
+.paper small{color:var(--a)}
+.authors{margin-top:.85em;color:#c5c0ba;font-size:.9em}
+.post{font-size:1.55em;line-height:1.2;letter-spacing:-.04em;gap:1em}
+small{font:13px monospace;display:block;color:#a6a29c;margin-bottom:1em}
+footer{padding:2em 0;justify-content:flex-start}
+footer a:last-child{margin-left:auto}
+@media(min-width:761px) and (max-width:1050px){.copy p{max-width:39vw}.stage{left:73%}h1{font-size:5.45vw}}
+@media(max-width:760px){
+:root{--p:6vw}
+header{height:70px}nav{font-size:13px;gap:3vw}.logo{font-size:19px}
+.hero{flex-direction:column;justify-content:center;align-items:stretch;padding:101px var(--p) 22px;min-height:100svh}
+.copy{width:auto}.copy p{margin:1.25em 0;max-width:32em}
+h1{font-size:min(10.95vw,69px)}
+.stage{position:relative;transform:none;left:auto;top:auto;width:min(93vw,56svh);margin:14px auto 0;align-self:center}
+#pause{bottom:8px;right:3vw}
+section{display:block;padding:54px 0}h2{margin-bottom:32px}footer{font-size:13px;flex-wrap:wrap}
+}
+@media(max-width:540px){
+header{flex-direction:column;align-items:flex-start;height:auto;gap:12px;padding-top:16px}
+nav{width:100%;gap:4px;font-size:clamp(11px,3.2vw,14px)}
+.hero{padding-top:120px}
+footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 4px}
+footer a:last-child{margin:0}
+}
+@media(max-width:370px){nav{gap:3px;font-size:11px}.logo{font-size:16px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+$body$
+<script>// Three illustrative views, generated locally. No patient or experimental data.
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const toggle=document.querySelector('#pause'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+const {sin,cos,exp,hypot,PI}=Math;
+let seed=394;
+function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const noise=()=>random()+random()+random()-1.5;
+const colors=['#ffc35c','#ff7759','#ed507c','#51dfc1','#499dde','#ae8cf6','#ffdfa0'];
+const rgb=colors.map(hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)));
+// Cubic paths share branch points, with the same curves used for cells and velocity.
+const paths=[
+ [105,591,211,630,269,455,401,485],
+ [401,485,532,497,461,257,610,244],
+ [610,244,706,235,734,90,831,136],
+ [610,244,709,231,736,360,878,313],
+ [401,485,551,505,545,659,676,618],
+ [676,618,768,586,777,488,890,502],
+ [676,618,748,622,718,831,840,830]
+];
+function at(p,s){
+ const u=1-s,a=u*u*u,b=3*s*u*u,c=3*s*s*u,d=s*s*s;
+ return [a*p[0]+b*p[2]+c*p[4]+d*p[6],a*p[1]+b*p[3]+c*p[5]+d*p[7]]
+}
+// Stylized small-intestinal mucosa. Dimensions are in the 1000-unit artboard.
+function makeTissue(random,noise){
+ const {abs,sin,cos,hypot,min,max,PI}=Math;
+ // Each villus has its own centreline, tip height, radius and curvature.
+ const fingers=[[121,310,61,-4],[286,197,69,-6],[479,139,79,-12],[667,227,75,5],[849,330,68,17]];
+ const crypts=[115,207,298,389,480,571,662,753,853];
+ const join=(a,b,r)=>min(a,b)-Math.max(0,r-abs(a-b))**2/(4*r);
+ const cells=[];
+ for(let j=0;j<110;j++)for(let i=0;i<101;i++){
+  const x=5+10.2*(i+.5*(j%2))+noise()*2.9,y=3+8.84*j+noise()*2.9;
+  const h=y+0.12*(x-500)-21*sin(x*.013)-9*cos(x*.023);
+  const u=x-.065*(y-500)+10*sin(y*.021)+3*cos(y*.05);
+  const base=530+16*sin(.036*u),floor=847+20*cos(u*.016);
+  if(u<37||u>939||x<19||x>970||h>floor+7*noise())continue;
+  let d=base-h;
+  for(const [a,tip,r,bend] of fingers){
+   const f=min(1,max(0,(540-h)/(540-tip)));
+   const dx=u-a-bend*f-sin(f*4+a)*9;
+   d=join(d,hypot(dx,max(0,tip-h))-r*(1-.12*f+.06*cos(h*.034+a)),58);
+  }
+  // Tubular gland lumens. Use a little widening at the opening.
+  for(const a of crypts){
+   const depth=735+20*cos(a*.121),neck=base-18;
+   const dx=u-a-10*sin(h*.019+a);
+   const lumen=hypot(dx,max(0,neck-h,h-depth))-14-5*cos(h*.03+a)-7*max(0,1-abs(h-neck)/60);
+   d=-join(-d,lumen,12)
+  }
+  if(d>noise()*3)continue;
+  const z=-d+noise()*7;
+  const q=random();
+  let k;
+  if(h>floor-27)k=q<.78?5:4;
+  else if(z<26){
+   k=h>698?2:h>575?1:h>380?0:6;
+   if(q<.12)k=0;else if(q<.18)k=3;
+  }else{
+   if(q<.13)continue;
+   k=sin(u*.039+h*.017)+cos(h*.033-u*.018)+noise()>.15?3:4;
+   if(q>.83)k=5;
+  }
+  const shade=(z<26?.81:.59)+random()*.18;
+  cells.push({x,y,k,size:4.15+noise()*.78,tilt:0,shade,phase:2*PI*random()})
+ }
+ return cells
+}
+
+// One-time balanced spatial assignment. Preserve cell classes where both views share them.
+function match(source,target){
+  const n=source.length;
+  if(n!==target.length)throw new RangeError('Point counts must agree');
+  const indices=Array.from({length:n},(_,i)=>i), out=new Array(n);
+  function divide(a,b,axis){
+    if(a.length<2){if(a.length)out[a[0]]=b[0];return}
+    a.sort((i,j)=>source[i][axis]-source[j][axis]);
+    b.sort((i,j)=>target[i][axis]-target[j][axis]);
+    const m=a.length>>1,next=axis==='x'?'y':'x';
+    divide(a.slice(0,m),b.slice(0,m),next);
+    divide(a.slice(m),b.slice(m),next);
+  }
+  const groups=points=>{
+    const bins=new Map();
+    for(const i of indices){
+      const k=points[i].k;
+      if(!bins.has(k))bins.set(k,[]);
+      bins.get(k).push(i);
+    }
+    return bins;
+  };
+  const a=groups(source),b=groups(target);
+  if([...a].every(([k,g])=>b.get(k)?.length===g.length)){
+    for(const [k,g] of a)divide(g,b.get(k),'x');
+  }else divide(indices,indices.slice(),'x');
+  return out;
+}
+
+const tracks=[], peaks=[.06,.105,.18,.21,.32,.38,.45,.53,.58,.68,.79,.92];
+for(let r=0;r<3;r++){
+ const weights=peaks.map((_,j)=>[2,5,9].includes(j)?[1,.49,.8][r]:random()**2*.65+.03);
+ const base=356+201*r,track=[];
+ for(let i=0;i<=440;i++){
+  const p=i/440;
+  let height=0;
+  peaks.forEach((loc,j)=>{height+=weights[j]*exp(-(((p-loc)/(.009+.005*(j%3)))**2))});
+  track.push([62+p*876,base-2-random()*5-height*(89+random()*30)])
+ }
+ tracks.push({base,track})
+}
+// Preserve cell colors through the fate map. The next two transitions are
+// visual correspondences, not a biological mapping of individual cells to reads.
+const tissue=makeTissue(random,noise);
+const fate=tissue.map(({k})=>{
+ const s=random(),branch=[1,3,2,5,4,6,0][k];
+ const [u,v]=at(paths[branch],s);
+ const spread=49+24*s**3+13*sin(9*s+branch);
+ return {x:u+noise()*spread,y:v+noise()*spread,k,size:3.05+random()*.85,shade:.71+.28*random()}
+});
+const reads=tissue.map((_,i)=>{
+ const row=i%3, {base,track}=tracks[row];
+ const [x,y]=track[Math.floor(i*440/tissue.length)];
+ return {x,y:y+random()*(base-y),k:[0,2,3][row],size:1.55,shade:.56}
+});
+const views=[tissue,fate,reads];
+const gradients=rgb.map(a=>rgb.map((b,k)=>Array.from({length:101},(_,i)=>
+ 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*i/100)).join(',')+')')));
+const journeys=views.map((from,i)=>{
+ const to=views[(i+1)%3];
+ const order=match(from,to);
+ return from.map((a,j)=>{
+  const b=to[order[j]];
+  return {a,b,delay:.15*((a.x+b.x)/2000),dx:b.x-a.x,dy:b.y-a.y}
+ })
+});
+function ease(t){
+ t=Math.max(0,Math.min(1,t));
+ return t*t*t*(10+t*(6*t-15))
+}
+function dot(x,y,r,color,alpha,ratio=1,angle=0){
+ ctx.fillStyle=color;ctx.globalAlpha=alpha;ctx.beginPath();
+ ctx.ellipse(x,y,r,r*ratio,angle,0,2*PI);ctx.fill()
+}
+const ivory='#fff6df';
+function line(coords,color,width,alpha){
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;
+ ctx.beginPath();for(const [x,y] of coords)ctx.lineTo(x,y);ctx.stroke()
+}
+function arrow([x,y],[u,v],size,alpha){
+ const a=Math.atan2(y-v,x-u);
+ line([[x-size*cos(a-.55),y-size*sin(a-.55)],[x,y],[x-size*cos(a+.55),y-size*sin(a+.55)]],ivory,2.8,alpha)
+}
+function flow(path,s,alpha,width){
+ const trail=Array.from({length:32},(_,i)=>at(path,i/31));
+ line(trail,'#160d21',width+3,alpha*.45);line(trail,ivory,width,alpha*.83);
+ for(let j=0;j<2;j++){
+  const f=(s+j*.5)%1;
+  arrow(at(path,f),at(path,f-.015),12,alpha*Math.min(1,f*12,(1-f)*12))
+ }
+}
+// Short, unlabelled connections between peaks on adjacent tracks.
+const arcs=[[0,.18,.38,0],[0,.68,.53,2],[0,.79,.92,3],
+ [1,.105,.18,0],[1,.38,.68,2],[1,.79,.68,3]].map(([r,left,right,k])=>{
+ const x=62+876*left,y=tracks[r].base+1;
+ const [u,v]=tracks[r+1].track[Math.round(right*440)];
+ const curve=[x,y,x,y+76,u,v-70,u,v];
+ return {points:Array.from({length:48},(_,i)=>at(curve,i/47)),color:colors[k]}
+});
+function locus(t,opacity){
+ arcs.forEach(({points,color},i)=>{
+  line(points,color,2.4,opacity*(.56+.21*sin(t*PI/3+i*1.7)))
+ });
+ tracks.forEach(({base,track},r)=>{
+  const color=colors[[0,2,3][r]];
+  ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(62,base);
+  for(const [x,y] of track)ctx.lineTo(x,y);
+  ctx.lineTo(938,base);ctx.closePath();ctx.globalAlpha=.78*opacity;ctx.fill();
+  line(track,color,1.9,opacity);
+  line([[62,base],[938,base]],color,1.5,opacity*.76)
+ })
+}
+const duration=7,transition=1.5,hold=duration-transition,loop=duration*views.length;
+function draw(seconds){
+ const t=seconds%loop, index=Math.floor(t/duration), progress=Math.max(0,(t%duration-hold)/transition);
+ const next=(index+1)%3;
+ const amount=i=>index===i?1-ease(progress/.38):next===i?ease((progress-.64)/.36):0;
+ const coverage=amount(2),embedding=amount(1);
+ ctx.clearRect(0,0,1000,1000);
+ if(coverage>0)locus(t,coverage);
+ for(const {a,b,dx,dy,delay} of journeys[index]){
+  const f=ease((progress-delay)/.85),g=1-f;
+  // A shallow common bend keeps adjoining cells moving together.
+  const bend=f*g*.42;
+  const x=a.x+dx*f-dy*bend,y=a.y+dy*f+dx*bend;
+  const size=a.size*g+b.size*f;
+  const shade=a.shade*g+b.shade*f;
+  const color=gradients[a.k][b.k][Math.round(f*100)];
+  const shape=index===0?g:next===0?f:0;
+  const cell=index===0?a:b;
+  if(shape>.03 && cell.corners){
+   ctx.fillStyle=color;ctx.globalAlpha=shade;ctx.beginPath();
+   for(const [u,v] of cell.corners){
+    const scale=shape+(1-shape)*size/hypot(u,v);
+    ctx.lineTo(x+scale*u,y+scale*v)
+   }
+   ctx.closePath();ctx.fill()
+  }else dot(x,y,size,color,shade)
+ }
+ if(embedding>0)paths.forEach((p,i)=>{
+  for(const offset of [-32,0,32]){
+   const lane=p.map((v,j)=>j%2?v+offset*(j===3||j===5?1.38:.76):v);
+   flow(lane,(t/4+i*.29+offset*.006)%1,embedding*(offset?.67:1),offset?1.6:2.6)
+  }
+ })
+}
+let elapsed=0,frame,last=null,paused=motion.matches,visible=true;
+function tick(now){
+ if(last===null)last=now;
+ if(now-last>=15){
+  elapsed=(elapsed+Math.min(now-last,100)/1000)%loop;
+  last=now;if(elapsed>=hold || elapsed<.12)draw(elapsed)
+ }
+ frame=requestAnimationFrame(tick)
+}
+function sync(){
+ cancelAnimationFrame(frame);last=null;
+ toggle.textContent=paused?'▶':'Ⅱ';
+ toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation');
+ if(visible&&!paused&&!document.hidden)frame=requestAnimationFrame(tick)
+}
+toggle.onclick=()=>{paused=!paused;sync()};
+motion.onchange=e=>{paused=e.matches;sync()};
+document.addEventListener('visibilitychange',sync);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
+new ResizeObserver(()=>{
+ canvas.width=canvas.height=Math.round(Math.min(2400,canvas.clientWidth*Math.max(2,devicePixelRatio)));
+ ctx.scale(canvas.width/1000,canvas.height/1000);draw(elapsed)
+}).observe(canvas);
+sync();
+</script>
+</body>
+</html>
